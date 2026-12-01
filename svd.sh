@@ -5,11 +5,22 @@ mkdir -p logs
 LOG=logs/svd.log
 
 {
-  for preset in baseline numerical categorical tfidf; do
-    echo "======== svdpp $preset ========"
-    python feats.py --model svdpp --preset "$preset"
-    python train.py --model svdpp --feat-dir "features/svdpp/$preset"
-  done
+  echo "======== svdpp baseline ========"
+  python feats.py --model svdpp --preset baseline
+  python train.py --model svdpp --feat-dir features/svdpp/baseline
+
+  echo "======== svdpp numerical ========"
+  python feats.py --model svdpp --preset numerical
+  python train.py --model svdpp --feat-dir features/svdpp/numerical
+
+  echo "======== svdpp categorical ========"
+  python feats.py --model svdpp --preset categorical
+  python train.py --model svdpp --feat-dir features/svdpp/categorical
+
+  echo "======== svdpp tfidf ========"
+  python feats.py --model svdpp --preset tfidf
+  python train.py --model svdpp --feat-dir features/svdpp/tfidf
+
   echo "======== results ========"
   python -c "
 import json

@@ -5,11 +5,22 @@ mkdir -p logs
 LOG=logs/lfm.log
 
 {
-  for preset in baseline numerical categorical tfidf; do
-    echo "======== latent $preset ========"
-    python feats.py --model latent --preset "$preset"
-    python train.py --model latent --feat-dir "features/latent/$preset"
-  done
+  echo "======== latent baseline ========"
+  python feats.py --model latent --preset baseline
+  python train.py --model latent --feat-dir features/latent/baseline
+
+  echo "======== latent numerical ========"
+  python feats.py --model latent --preset numerical
+  python train.py --model latent --feat-dir features/latent/numerical
+
+  echo "======== latent categorical ========"
+  python feats.py --model latent --preset categorical
+  python train.py --model latent --feat-dir features/latent/categorical
+
+  echo "======== latent tfidf ========"
+  python feats.py --model latent --preset tfidf
+  python train.py --model latent --feat-dir features/latent/tfidf
+
   echo "======== results ========"
   python -c "
 import json

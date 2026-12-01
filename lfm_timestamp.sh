@@ -5,11 +5,22 @@ mkdir -p logs
 LOG=logs/lfm_timestamp.log
 
 {
-  for preset in baseline numerical categorical tfidf; do
-    echo "======== time $preset ========"
-    python feats.py --model time --preset "$preset"
-    python train.py --model time --feat-dir "features/time/$preset"
-  done
+  echo "======== time baseline ========"
+  python feats.py --model time --preset baseline
+  python train.py --model time --feat-dir features/time/baseline
+
+  echo "======== time numerical ========"
+  python feats.py --model time --preset numerical
+  python train.py --model time --feat-dir features/time/numerical
+
+  echo "======== time categorical ========"
+  python feats.py --model time --preset categorical
+  python train.py --model time --feat-dir features/time/categorical
+
+  echo "======== time tfidf ========"
+  python feats.py --model time --preset tfidf
+  python train.py --model time --feat-dir features/time/tfidf
+
   echo "======== results ========"
   python -c "
 import json
