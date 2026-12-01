@@ -220,8 +220,14 @@ def build(model, preset, data_dir=DATA, out_dir=OUT):
         X = sparse.hstack(parts[split], format="csr", dtype=np.float32)
         sparse.save_npz(dest / f"{split}_X.npz", X)
         np.save(dest / f"{split}_y.npy", frame["rating"].to_numpy(np.float32))
-        np.savez_compressed(dest / f"{split}_ids.npz", u=frame["u"].to_numpy(np.int32), i=frame["i"].to_numpy(np.int32),
-                            user_id=frame["user_id"].to_numpy(np.int64), recipe_id=frame["recipe_id"].to_numpy(np.int64))
+        np.savez_compressed(
+            dest / f"{split}_ids.npz",
+            u=frame["u"].to_numpy(np.int32),
+            i=frame["i"].to_numpy(np.int32),
+            user_id=frame["user_id"].to_numpy(np.int64),
+            recipe_id=frame["recipe_id"].to_numpy(np.int64),
+            date=(frame["date"] - pd.Timestamp("1970-01-01")).dt.days.to_numpy(np.int32),
+        )
         print(f"{split}: {X.shape[0]:,} x {X.shape[1]:,}")
     if model == "svdpp":
         sparse.save_npz(dest / "history.npz", implicit_history(frames["train"], n_users, n_items))
