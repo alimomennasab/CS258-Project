@@ -37,6 +37,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy import sparse
+from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parent
 SPLITS = ("train", "validation", "test")
@@ -114,7 +115,8 @@ class Model:
         self.w = np.zeros(extra.shape[1])
         self.hist = hist.tocsr()
         n = np.diff(self.hist.indptr).astype(float)
-        self.nu = np.where(n > 0, 1 / np.sqrt(n), 0)
+        self.nu = np.zeros_like(n)
+        np.divide(1.0, np.sqrt(n), out=self.nu, where=n > 0)
 
         order = np.arange(len(u))
         best, best_mse, best_ep, wait, logs = self.snapshot(), np.inf, 0, 0, []
@@ -122,7 +124,7 @@ class Model:
             t0 = time.time()
             self.rng.shuffle(order)
             sse, lr, reg = 0.0, self.lr, self.reg
-            for idx in order:
+            for idx in tqdm(order, desc=f"epoch {epoch}", leave=False):
                 uu, ii, rr, tt = int(u[idx]), int(i[idx]), r[idx], float(t[idx])
                 impl, js = self.implicit(uu)
                 pu, qi = self.p[uu].copy(), self.q[ii].copy()
