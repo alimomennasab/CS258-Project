@@ -1,0 +1,1185 @@
+# Data
+
+- `interactions_train.csv`: training ratings (user, recipe, date, rating)
+- `interactions_validation.csv`: held-out ratings for validation, one per user
+- `interactions_test.csv`: held-out ratings for testing, one per user
+- `RAW_recipes.csv`: recipe text and metadata (minutes, tags, nutrition, steps, ingredients)
+- `RAW_interactions.csv`: review text for each user-recipe rating
+- `PP_recipes.csv`: recipes turned into token ids
+- `PP_users.csv`: users, with the recipes they rated
+- `ingr_map.pkl`: maps ingredient strings to a shared id
+
+`u` and `i` in the interaction files are indexes into `PP_users.csv` and `PP_recipes.csv`. A rating of 0 means no score was given
+
+# Notes
+
+- We dropped multi-hot ingredients and kept tf-idf. Multi-hot is just present or not, so for common ingredients like salt that are almost in almost every recipe, that information is not useful. Tf-idf still marks that the ingredient is there, then scales it by how common it is, so salt gets a small weight and rarer ingredients get larger weights.
+
+# Outliers
+
+Each line is `recipe id — name — value`. These are every row past the cutoff, not a sample. Step count, ingredient count, and word counts don't have values in this range.
+
+### minutes
+
+Longer than 7 days (10,080 minutes). 256 recipes.
+
+- 261647 — no bake granola balls — 2,147,483,647
+- 447963 — how to preserve a husband — 1,051,200
+- 291571 — homemade fruit liquers — 288,000
+- 216215 — celtic druid s honey mead   meade   metheglin — 259,260
+- 425681 — homemade vanilla — 259,205
+- 98912 — peach brandy — 216,015
+- 70551 — angelica liqueur — 201,610
+- 12931 — rumtopf — 187,200
+- 172114 — raspberry liqueur — 172,810
+- 153634 — cinnamon extract — 172,800
+- 2714 — hard apple cider — 167,040
+- 236340 — recipe for elephant stew  from griot s cookbook — 146,880
+- 13345 — cherry liqueur — 144,015
+- 242032 — nut wine — 132,495
+- 240595 — framboise — 129,630
+- 184528 — vanilla extract — 129,620
+- 236379 — apple cinnamon liqueur — 129,615
+- 236281 — blueberry liqueur — 129,615
+- 236274 — strawberry liqueur — 129,615
+- 193914 — simple brandy — 129,610
+- 463624 — homemade vanilla extract — 129,600
+- 13264 — limoncello   lemoncella — 115,230
+- 165697 — dandelion wine — 87,842
+- 435928 — peach cordial — 86,415
+- 274757 — sloe gin — 86,415
+- 147401 — blackberry brandy — 86,410
+- 95215 — bouillon bbq onions — 86,410
+- 98818 — joanne s sweet and hot pickles — 86,407
+- 105417 — ruth s homemade vanilla extract — 86,405
+- 41402 — cherry bounce    a cordial — 86,400
+- 34175 — garden hot sauce — 86,400
+- 41404 — bachelor s brandy — 86,400
+- 93063 — kittencal s homemade vanilla — 86,400
+- 93851 — limoncello  italian lemoncello  or orangecello — 86,400
+- 41403 — plum cordial — 86,400
+- 142936 — my family s meat stuffing for  a turkey — 86,400
+- 372282 — chocolate chunk vanilla cake — 72,000
+- 42247 — home brewed vanilla extract   homemade   copycat  clone — 69,120
+- 255611 — easy and traditional british pub style pickled onions — 64,815
+- 479702 — flavored vinegar — 64,815
+- 143563 — orange coffee liqueur — 63,375
+- 244915 — forty four — 63,360
+- 140344 — rumtopf  traditional german fruit preserve   beverage — 60,555
+- 101082 — dill pickles by the jar — 60,540
+- 437385 — sauerkraut in a bottle — 60,510
+- 96002 — no vinegar dill pickles — 60,510
+- 13377 — my mom s plum brandy — 60,500
+- 251194 — jambalaya aux crabes   crab jambalaya — 57,610
+- 437520 — simple hard apple cider — 53,290
+- 309383 — pickled olives — 50,410
+- 46288 — hazelnut liqueur   frangelico — 50,405
+- 32727 — english pub style pickled onions — 50,400
+- 3476 — friendship fruit starter   cake — 49,050
+- 21584 — armenian basterma  dried cured beef — 47,520
+- 246196 — homemade creme de menthe — 44,655
+- 30845 — lemon vinegar — 44,645
+- 344480 — tom lester s fruitcake — 43,380
+- 102098 — berry cordial — 43,380
+- 264977 — dijon mustard  from sara moulton — 43,260
+- 254782 — dawn s amish friendship cake with starters — 43,250
+- 209590 — preserved fresh lemons — 43,230
+- 245808 — refrigerator dill pickles — 43,230
+- 190522 — ranch style family casserole — 43,220
+- 329162 — word stew — 43,215
+- 380564 — rhum vanille — 43,215
+- 61206 — salted eggs  itlog na maalat — 43,210
+- 102005 — fall spice cordial — 43,210
+- 200097 — madagascar bourbon vanilla  bourbon extract — 43,205
+- 359135 — easy homemade wine — 43,205
+- 414465 — really easy vanilla sugar — 43,202
+- 346169 — scallops with wild mushrooms — 43,200
+- 72203 — orange liqueur — 43,200
+- 40993 — starter for friendship fruitcake — 43,200
+- 326069 — make your own vanilla extract — 43,200
+- 295914 — moroccan spiced preserved lemons — 43,200
+- 124853 — apple pie — 43,200
+- 285910 — homemade pastrami   no smoker needed — 41,775
+- 385172 — pickled corn — 40,410
+- 64709 — basil garlic vinegar — 40,325
+- 109063 — al roker s steaks as big as your head — 36,015
+- 28080 — rhubarb mead — 34,590
+- 137027 — creme de menthe   dairy free — 34,570
+- 288653 — fruit slush — 34,570
+- 144367 — apricot honey syrup — 34,570
+- 217475 — beef pastrami — 32,040
+- 26952 — branston pickle — 30,300
+- 37202 — sauerkraut with dill by sy — 30,270
+- 90536 — aunt agnes  garlic dill pickles — 30,270
+- 191140 — ma nl jang ah jji  pickled garlic in soy sauce — 30,270
+- 323360 — easy crunchy yummy sauerkraut — 30,270
+- 233463 — afterburner pickles — 30,260
+- 344299 — homemade kahlua — 30,260
+- 187480 — mom s exceptionally hot tabasco sauce — 30,255
+- 133994 — home cured corned beef — 30,255
+- 419504 — coffee flavored liqueur — 30,255
+- 194248 — sun dried tomatoes in olive oil — 30,255
+- 270160 — blueberry gin — 30,243
+- 310374 — friendship fruit starter — 30,240
+- 127323 — emeril s mint julep — 28,830
+- 228393 — ultimate mushroom burger — 28,820
+- 108917 — mashed sweet potatoes with pecans — 28,810
+- 256848 — salt sweet sage roast chicken with roast apple side — 28,810
+- 104976 — owen bars — 28,810
+- 230919 — glazed vegemite chicken fillets — 28,805
+- 367287 — deluxe chocolate marshmallow bars — 28,800
+- 186746 — school girl pickle — 26,100
+- 315022 — plum liquor — 23,050
+- 183432 — homemade creme de cassis liqueur — 21,690
+- 13831 — friendship fruitcake and starter with brandy — 21,660
+- 87628 — carquinyolis   almond biscotti — 21,630
+- 164854 — chocolate chip cookie   amaretto dessert — 21,615
+- 99216 — roadkill — 21,615
+- 108683 — spaghetti with asparagus  smoked mozzarella and prosciutto — 21,610
+- 348132 — skillet chicken and potatoes — 21,600
+- 401460 — homemade limoncello — 21,600
+- 179670 — old fashioned sweet cucumber pickle — 20,340
+- 477929 — two week sweet pickles — 20,340
+- 46390 — vine torte or prune cake — 20,280
+- 127368 — is there more  salad — 20,190
+- 49738 — amandelspijs — 20,190
+- 4355 — my italian sausages — 20,190
+- 402081 — my brother dave s stuffed pickled peppers — 20,190
+- 340621 — our daily bread in a crock   weekly make and bake rustic bread — 20,190
+- 257241 — traditional british mincemeat for christmas mince pies — 20,190
+- 121433 — limoncello cream liqueur — 20,190
+- 103511 — holiday date roll — 20,190
+- 73027 — shlomo s kosher sour pickles tomatoes by sy — 20,190
+- 230337 — tequila infusion — 20,180
+- 129227 — 14 day coleslaw — 20,175
+- 246663 — a british classic   pan yan pickle — 20,175
+- 406267 — korean sauerkraut   kimchi — 20,175
+- 208298 — flavoured aromatic herb and fruit  oil — 20,175
+- 127193 — pickled turnips — 20,175
+- 100567 — matt s super genius vodka infusion — 20,170
+- 137958 — salted herbs — 20,170
+- 291096 — homemade english ale mustard with garlic — 20,170
+- 13614 — danish  brun kager  brown cookies — 20,168
+- 246348 — italian infused oil — 20,165
+- 246355 — caribbean pepper infused oil — 20,165
+- 144066 — thai perfumed oil — 20,165
+- 372406 — cilantro    proper storage — 20,165
+- 515577 — strawberry lemonade moonshine — 20,165
+- 124818 — crocked fruit — 20,163
+- 251532 — mexican vinegar — 20,161
+- 251544 — mint vinegar — 20,161
+- 251537 — onion or shallot vinegar — 20,161
+- 251527 — middle eastern vinegar — 20,161
+- 251602 — garlic vinegar — 20,161
+- 117582 — andreas viestad s mock aquavit — 20,160
+- 233110 — grandpa rowand s canadian pickles  sweet — 20,160
+- 72352 — mint oil — 20,160
+- 17490 — 14 day unsealed pickles — 20,160
+- 81105 — marinated stuffed cherry peppers — 20,160
+- 441587 — quick salt pork — 20,160
+- 72355 — garlic oil — 20,160
+- 24478 — marijuana  vinegar — 20,160
+- 10004 — ginger beer — 18,725
+- 72549 — alaskan blue stew — 18,720
+- 4931 — pickling corned beef — 17,340
+- 13904 — smoked salmon   pickled — 17,310
+- 103136 — cranberry liqueur — 17,300
+- 265772 — pepperidge farm sausalito cookies — 17,300
+- 529383 — gingerbread castle — 16,200
+- 30101 — beet wine — 15,900
+- 38780 — wild grape wine — 15,900
+- 443929 — sourdough starter and sourdough bread — 15,880
+- 411897 — corned beef  10 days — 15,860
+- 452851 — corned beef by alton brown — 14,600
+- 197188 — swedish corned pork roast — 14,535
+- 402826 — amish sourdough cinnamon bread starter and bread instructions — 14,460
+- 233539 — amish cinnamon bread  friendship bread — 14,460
+- 197469 — favorite amish cinnamon bread — 14,460
+- 26995 — keep it going  german friendship cake — 14,450
+- 142084 — hermann   the feeding and care — 14,445
+- 87613 — lemoncello — 14,430
+- 266032 — good eats dill pickles  from alton brown 2007 — 14,430
+- 50329 — aunt poly s sweet pickles — 14,430
+- 269245 — herman starter    for amish friendship bread — 14,425
+- 453387 — creamy caesar marinated grilled chicken — 14,420
+- 230796 — antipasto roll — 14,420
+- 318108 — pickled turnips   torshi lift — 14,420
+- 160582 — southwestern pot roast — 14,415
+- 138040 — country gravy mix — 14,410
+- 50744 — mexican fiesta soup — 14,405
+- 64793 — amish friendship starter — 14,405
+- 15338 — pressed lamb — 14,400
+- 345130 — sirloin steak tips with garlic  ginger and soy marinade — 14,400
+- 388505 — yet    another sourdough starter  no yeast — 14,400
+- 181536 — bread salsa  michael dean s in raleigh  nc — 14,400
+- 180001 — old fashioned sweet nine day pickles — 13,005
+- 190117 — spicy tomato jam — 12,975
+- 164730 — bar b qued moose — 12,975
+- 176774 — liqueur  la sauge  homemade sage liqueur — 12,965
+- 298229 — homemade canadian bacon — 11,565
+- 179138 — ww slow cooker beef stroganoff — 11,555
+- 164029 — country style pot roast with gravy — 11,550
+- 126782 — shredded bbq pork   cole slaw sandwiches — 11,540
+- 150994 — baked chicken breasts  crock pot — 11,535
+- 94747 — sweet and sour cabbage stew — 11,521
+- 116809 — coca cola roast in the crock pot — 11,521
+- 143698 — hickory smoked bourbon turkey — 11,520
+- 106876 — lemon   cilantro moroccan olives — 11,520
+- 30787 — apricot brandy — 11,520
+- 57721 — irish spiced beef — 10,440
+- 55411 — home corned beef brisket   cabbage  new england style — 10,320
+- 258854 — corned beef and cabbage   the right way — 10,320
+- 115220 — corned beef brisket   from scratch — 10,320
+- 356306 — gluten free cornbread stuffing — 10,230
+- 517752 — continuous brew kombucha tea — 10,140
+- 199925 — lime oncello spritzers with mint — 10,140
+- 193999 — george washington s eggnog   i m not kidding — 10,125
+- 69643 — homemade mettwurst — 10,120
+- 417539 — blueberry gin and cocktail — 10,110
+- 52422 — banana liqueur — 10,110
+- 91664 — amaretto bon bon balls — 10,110
+- 315080 — heather s high altitude sourdough bread — 10,110
+- 369728 — piri piri sauce — 10,110
+- 272190 — homemade hand soap — 10,110
+- 427448 — rullapylsa — 10,110
+- 89339 — garlic curry pickled eggs — 10,105
+- 252952 — quick spicy garden mix pickles  refrigerator method — 10,105
+- 252450 — orangecello — 10,100
+- 443118 — garlic in honey — 10,100
+- 335382 — crock pot chili with sausage — 10,100
+- 354116 — vegetarian baked beans — 10,095
+- 99105 — creme de menthe 1 — 10,095
+- 297460 — tia maria — 10,095
+- 90487 — kittencal s easy refrigerator kosher garlic dill pickles — 10,095
+- 97500 — spicy christmas pickles  no cook — 10,095
+- 194697 — thor s pickled wienies  hot dogs — 10,095
+- 116645 — refrigerator fire and ice pickles — 10,095
+- 386207 — sliced  spiced and iced refrigerator  sweet  dill pickles — 10,095
+- 83680 — pickled lemon slices — 10,095
+- 65139 — satan s eggs — 10,095
+- 29504 — grandma s spicy sweet pickles — 10,095
+- 29707 — pickled ginger  gari — 10,090
+- 163926 — turkey breast with mushroom sauce — 10,090
+- 504961 — caribbean ginger beer — 10,090
+- 318583 — shaker pickles — 10,090
+- 123939 — sun chile honey — 10,090
+- 200511 — cranberry orange vodka — 10,090
+- 480010 — soused strawberries — 10,090
+- 13070 — dill pickles — 10,090
+- 171467 — pineapple tequila — 10,090
+- 236249 — chili infused vodka — 10,085
+- 528393 — limoncello — 10,085
+- 102612 — scents for the holidays — 10,085
+- 367788 — koolickles — 10,085
+- 359720 — kombucha scoby   to start your own kombucha brew — 10,085
+- 340691 — orange extract   for your homemade baking gift baskets — 10,085
+- 172527 — infused sake — 10,085
+- 472251 — pickled tongue — 10,085
+- 147525 — jalapeno vodka — 10,085
+- 100273 — chive  flower oil — 10,082
+- 72866 — lorraine s luscious and lovely limoncello — 10,082
+- 144056 — paprika oil — 10,082
+
+### calories
+
+Over 20,000 calories. 19 recipes.
+
+- 193435 — tennessee moonshine — 434,360.2
+- 227470 — deep fried prime rib — 101,614.7
+- 392286 — powdered hot cocoa mix — 45,609
+- 82848 — mmmmmmmmilky way cake — 44,239.8
+- 18330 — caledonian wedding cake — 43,924.6
+- 75591 — my mercy  strawberry cake — 42,951.6
+- 48363 — easy  easy friendship cake — 40,159.2
+- 59776 — scott hibb s amazing whiskey grilled baby back ribs — 38,680.1
+- 93481 — steph s pork riblets — 38,662.3
+- 319406 — moonshine  easy — 36,188.8
+- 148446 — seasoned goldfish crackers — 30,933.4
+- 260961 — finger licking  sticky  juicy ribs — 29,088.7
+- 313271 — ultimate coconut cake ii — 28,930.2
+- 533590 — hocus pocus cottage cake — 26,604.4
+- 46942 — sinfully delicious hot chocolate mix — 25,712.6
+- 101471 — grandmag s baked christmas ham — 23,343.1
+- 500039 — coffee glazed doughnuts — 22,371.2
+- 338356 — alternate honey barbecue sauce with riblets  applebee s copycat — 21,497.8
+- 48938 — luscious coconut cake — 21,190.1
+
+### total_fat
+
+Over 1,000% daily value. 99 recipes.
+
+- 227470 — deep fried prime rib — 17,183
+- 93481 — steph s pork riblets — 4,331
+- 59776 — scott hibb s amazing whiskey grilled baby back ribs — 4,317
+- 500039 — coffee glazed doughnuts — 3,464
+- 392286 — powdered hot cocoa mix — 3,379
+- 260961 — finger licking  sticky  juicy ribs — 3,229
+- 32152 — potato crumble — 3,105
+- 256795 — harold s florentine salad dressing — 3,072
+- 232495 — mexican ojarascas cookies — 3,021
+- 313271 — ultimate coconut cake ii — 2,899
+- 387136 — algerian khobz el dar    semolina bread — 2,770
+- 243747 — easy sesame tempura green beans — 2,713
+- 467873 — pub style fish and chips — 2,689
+- 281107 — chocolate chip snowflake cake — 2,580
+- 18330 — caledonian wedding cake — 2,556
+- 84878 — crock pot duck confit — 2,440
+- 148446 — seasoned goldfish crackers — 2,406
+- 48199 — chex party mix scramble — 2,387
+- 338356 — alternate honey barbecue sauce with riblets  applebee s copycat — 2,373
+- 75591 — my mercy  strawberry cake — 2,343
+- 394520 — this is the real hooters wing sauce for the hot flavor  trust me — 2,255
+- 250949 — honey barbecue riblets  applebee s — 2,153
+- 423184 — olive oil with herbs — 2,111
+- 514104 — popeye s popcorn shrimp and chicken — 2,050
+- 89925 — popeye s fried chicken copycat — 2,044
+- 90782 — bethany s jerseygirl zeppoles — 2,040
+- 82848 — mmmmmmmmilky way cake — 2,036
+- 58948 — kfc extra crispy  copycat — 2,023
+- 61590 — greek herb dressing — 1,997
+- 48363 — easy  easy friendship cake — 1,922
+- 3232 — my sin  dessert — 1,853
+- 502219 — sunday supper taco salad bowls   tacos — 1,784
+- 29567 — potato pancakes with avocado salsa — 1,754
+- 507930 — dennys red velvet puppies with cream cheese icing — 1,753
+- 46942 — sinfully delicious hot chocolate mix — 1,715
+- 22729 — dough for fried pies — 1,684
+- 449670 — bikers spanish meatballs albondigas — 1,643
+- 101471 — grandmag s baked christmas ham — 1,635
+- 111076 — family favorite hot wings — 1,573
+- 51581 — chili con carne casa rio recipe — 1,562
+- 48938 — luscious coconut cake — 1,560
+- 31130 — patience coconut cake — 1,510
+- 40981 — the one and only barbecued brisket — 1,481
+- 365630 — whole baked ham — 1,479
+- 79711 — quick and easy cranberry pie — 1,478
+- 460592 — cracker snack mix — 1,469
+- 136879 — belly of pork with garlic  lemon and thyme — 1,466
+- 45389 — coconut macaroons — 1,461
+- 226240 — rainforest cafe s coconut curry sauce — 1,435
+- 55265 — spicy catfish tenders with cajun tartar sauce — 1,434
+- 45030 — rock salt roast — 1,410
+- 243014 — always a hit basic egg rolls — 1,374
+- 232740 — modeling chocolate — 1,362
+- 79540 — sonic onion rings — 1,359
+- 100273 — chive  flower oil — 1,341
+- 418552 — lecithin pan coating — 1,341
+- 162996 — cookie dough cheesecake   copycat olive garden — 1,338
+- 210046 — roasted garlic oil — 1,336
+- 533590 — hocus pocus cottage cake — 1,321
+- 324909 — tee pee restaurant salad dressing — 1,302
+- 198488 — pepperidge farms sausalito cookies  copycat — 1,295
+- 193435 — tennessee moonshine — 1,293
+- 102731 — grandma g s baked thanksgiving turkey — 1,291
+- 19429 — mixed nut bars — 1,244
+- 37933 — povitica 2 austrian holiday bread — 1,227
+- 77876 — baked glazed ham — 1,219
+- 94299 — ultimate homemade vanilla ice cream — 1,192
+- 312875 — kittencal s rotisserie prime rib roast — 1,176
+- 97525 — balsamic beef or pork marinade — 1,156
+- 18586 — outback caesar dressing — 1,151
+- 139292 — perfect turkey — 1,151
+- 193284 — chocolate meringue cake — 1,146
+- 50791 — roast wild duck with blackberry sauce — 1,143
+- 173373 — spiced butter  niter kebbeh — 1,134
+- 103785 — pan fried potato chip pork chops — 1,113
+- 68780 — the ultimate carrot cake — 1,111
+- 530640 — galaxy mirror cake — 1,104
+- 412840 — crispy shallots   ina garten back to basics — 1,103
+- 384680 — oreo cookie cheesecake from the mon ami restaurant — 1,098
+- 414388 — b  b  king s german chocolate cake — 1,097
+- 321788 — madcity dale s brunch beignets — 1,086
+- 159749 — california fruitcake — 1,080
+- 115565 — pernil  puerto rican pork shoulder — 1,067
+- 105245 — marla gibb s carrot cake — 1,065
+- 83777 — authentic mrs  fields chocolate chip cookies — 1,061
+- 463761 — batter fried chicken from cook s illustrated — 1,061
+- 305001 — red lobster pina colada shrimp by todd wilbur — 1,045
+- 132151 — pistachio cheese cake — 1,040
+- 180438 — wilderness place lodge cookies — 1,036
+- 368130 — shrimp tempura with dipping sauce — 1,036
+- 532076 — low   slow pork shoulder — 1,030
+- 134573 — miracle whip  homemade — 1,024
+- 141049 — macaroni cheddar beef bake — 1,023
+- 270566 — traditional  antipasti platter — 1,021
+- 267015 — maple apple roasted turkey — 1,019
+- 11304 — italian creme cake — 1,018
+- 418808 — tomato basil dressing — 1,009
+- 27832 — triple chocolate cheesecake — 1,007
+- 16585 — sin bars — 1,002
+
+### sugar
+
+Over 5,000% daily value. 2,841 recipes are over 1,000%; these are the ones past 5,000%. 52 recipes.
+
+- 193435 — tennessee moonshine — 362,729
+- 319406 — moonshine  easy — 30,260
+- 18330 — caledonian wedding cake — 18,943
+- 386564 — homesteader s fireweed honey — 18,127
+- 82848 — mmmmmmmmilky way cake — 17,306
+- 392286 — powdered hot cocoa mix — 16,901
+- 535853 — granny jones  secret salty sweet biscuit recipe — 14,495
+- 533590 — hocus pocus cottage cake — 13,573
+- 17490 — 14 day unsealed pickles — 12,914
+- 46942 — sinfully delicious hot chocolate mix — 11,042
+- 254782 — dawn s amish friendship cake with starters — 10,365
+- 48938 — luscious coconut cake — 9,947
+- 233463 — afterburner pickles — 9,477
+- 50329 — aunt poly s sweet pickles — 9,399
+- 115273 — sweet garlic pickles — 9,387
+- 313271 — ultimate coconut cake ii — 9,245
+- 3238 — quick pear butter — 8,898
+- 16495 — white holiday punch — 8,781
+- 530640 — galaxy mirror cake — 8,360
+- 99636 — apple core and peeling jelly — 8,320
+- 60688 — heirloom fruitcake — 8,306
+- 394445 — triple fruit jam — 7,818
+- 335536 — simple hot and spicy pickles — 7,611
+- 165697 — dandelion wine — 7,402
+- 144367 — apricot honey syrup — 7,024
+- 32198 — woolfes candied dills — 6,730
+- 352379 — chocolate fondant — 6,591
+- 12931 — rumtopf — 6,543
+- 44924 — mile high fudgetopped brownies — 6,443
+- 37231 — grandma s grape jelly — 6,438
+- 199019 — creamy pumpkin fudge — 6,408
+- 60789 — coconut pineapple cake with cream cheese frosting — 6,382
+- 297863 — crusting cream cheese icing frosting — 6,276
+- 185566 — applesauce fruitcake — 6,098
+- 470413 — preserves  frozen berries  strawberry  cherry  blueberry — 5,841
+- 67442 — mulberry wine — 5,580
+- 500263 — lemon infused honey with variations — 5,570
+- 252102 — white chocolate cake with strawberry filling — 5,541
+- 51547 — gramma s fudge — 5,487
+- 195584 — oma s gingerbread house — 5,477
+- 110942 — miranda s milky way cake — 5,365
+- 68193 — walnut baklava — 5,322
+- 83777 — authentic mrs  fields chocolate chip cookies — 5,294
+- 10648 — watermelon marmalade — 5,285
+- 162911 — haupia cake — 5,278
+- 535290 — surprise rainbow pi cake — 5,273
+- 94299 — ultimate homemade vanilla ice cream — 5,248
+- 39671 — rocky mountain brownies — 5,228
+- 193284 — chocolate meringue cake — 5,221
+- 305674 — black bean amanatto  candied black beans — 5,195
+- 300583 — delicious strawberry cake and strawberry cream cheese frosting — 5,174
+- 52887 — aunt neva s fudge — 5,115
+
+### sodium
+
+Over 1,000% daily value. 267 recipes.
+
+- 535853 — granny jones  secret salty sweet biscuit recipe — 29,338
+- 223287 — mmmm salt encrusted baked fish — 14,664
+- 17490 — 14 day unsealed pickles — 14,152
+- 279097 — mushroom soy sauce — 10,677
+- 139292 — perfect turkey — 9,692
+- 131506 — chez panisse brine for pork  chicken and turkey — 9,443
+- 130385 — beef roast seasoning — 9,303
+- 186936 — smokey seasoned salt — 7,333
+- 468798 — apple and herb brine for turkey — 7,094
+- 333303 — ultimate brine for turkey — 7,088
+- 146037 — thanksgiving turkey brine — 7,084
+- 202931 — roasted pepper salt blend — 7,076
+- 239794 — super cool modeling clay recipe — 7,074
+- 101471 — grandmag s baked christmas ham — 6,555
+- 226732 — smoked fish   brine recipe and smoking directions — 6,292
+- 18556 — steak seasoning for the steak house — 5,509
+- 77876 — baked glazed ham — 4,902
+- 489995 — sriracha salt — 4,777
+- 36431 — polish dill pickles made in a crock — 4,774
+- 146341 — best bird brine — 4,755
+- 208522 — brining a  3 1 2 4    chicken — 4,754
+- 264354 — seasoning salt for french fries  home fries  and fried potatoes — 4,731
+- 342451 — great turkey brine for a moist juicy bird — 4,727
+- 47871 — indian candy smoked salmon — 4,725
+- 166907 — black magic tri tip rub — 4,723
+- 491000 — best brine ever  for turkey or chicken — 4,721
+- 123268 — salt roasted salmon — 4,720
+- 177230 — gibson s roasting salt — 4,720
+- 153168 — dried morel mushrooms — 4,720
+- 34175 — garden hot sauce — 4,719
+- 298958 — chipotle salt — 4,717
+- 166264 — homemade seasoned salt — 4,716
+- 257258 — roasted szechwan pepper salt — 4,716
+- 93833 — roasting salt blend for veggies or meats — 4,716
+- 9845 — playdough — 4,716
+- 316744 — lemon rosemary salt — 4,715
+- 315848 — homemade edible glitter   colored salt or sugar — 4,715
+- 496067 — elote palomitos  for spunky mexican seasoned popcorn — 4,715
+- 58150 — seasoned salt — 4,715
+- 497910 — sriracha garlic salt — 4,715
+- 66189 — copycat montreal steak seasoning blend — 4,652
+- 288895 — hickory smoke salt — 4,650
+- 23686 — mean chef s maple brine — 4,554
+- 179465 — hawaiian style  brine — 4,440
+- 166263 — cajun creole seasoning — 4,054
+- 196022 — preserved lemons middle eastern style — 4,038
+- 201040 — gourmet rosemary sea salt blend — 3,772
+- 93881 — 5 steak rubs for grilling — 3,651
+- 8164 — carne adovada  marinated pork — 3,562
+- 219328 — grammie bea s crispy bread and butter pickles — 3,541
+- 335883 — miss tink s house seasoning — 3,540
+- 138189 — salt crusted baby potatoes — 3,539
+- 67512 — seasoned salt mix — 3,537
+- 360695 — seasoned salt or seasoned pepper — 3,537
+- 121923 — blackening seasoning mix — 3,492
+- 446886 — jamie s christmas jerk ham — 3,461
+- 457550 — incredible seasoning salt recipe — 3,431
+- 334879 — apple cider brined turkey — 3,235
+- 328540 — mrs  knudson s season salt — 3,147
+- 407630 — how to make ice cream in a bag  no cooking  no ice cream machine — 3,146
+- 224441 — season all seasoning blend — 3,145
+- 385258 — chef boy i be illinois  magic dust — 3,144
+- 484658 — saffron salt — 3,097
+- 84878 — crock pot duck confit — 2,947
+- 277538 — fast n easy ham glaze — 2,879
+- 36405 — cajun spice blend — 2,830
+- 82848 — mmmmmmmmilky way cake — 2,705
+- 407183 — loveless seasoned salt — 2,694
+- 364829 — emeril s spice blend recipes — 2,634
+- 79235 — top secret recipes version of red robin seasoning by todd wilbur — 2,630
+- 182426 — english mustard bath — 2,554
+- 148446 — seasoned goldfish crackers — 2,538
+- 348786 — thailand marinade — 2,527
+- 134787 — so i cheated  refrigerator dills — 2,444
+- 114480 — the best roasted lemon chicken — 2,433
+- 222223 — garlic rosemary roast chicken with jus — 2,416
+- 23275 — high roasted chicken and potatoes — 2,408
+- 75591 — my mercy  strawberry cake — 2,405
+- 341235 — fantastic spicy and super juicy turkey — 2,391
+- 48363 — easy  easy friendship cake — 2,386
+- 226702 — refrigerator pickle pot — 2,383
+- 114375 — walter jetton s barbecue dry rub mix — 2,382
+- 92066 — cajun spice rub mix recipe — 2,382
+- 217394 — zesty roasted chicken — 2,380
+- 107414 — liisa s chicken sauce  aka vinegar chicken — 2,379
+- 97298 — summer pickles in a crock — 2,373
+- 29248 — white gull inn traditional fish boil — 2,369
+- 125006 — easy grouse — 2,368
+- 62312 — crock pot boiled peanuts — 2,367
+- 330392 — roasted beets with capers — 2,365
+- 16732 — gates   son s kc bbq rub — 2,365
+- 306144 — basic brine for juicy  tender chicken or turkey — 2,364
+- 450307 — roasted and salted peanuts in the shell — 2,363
+- 284920 — rendezvous barbecue seasoning rub — 2,362
+- 11266 — master brine recipe for meats — 2,362
+- 293239 — authentic texas chicken fried steak seasoning mix — 2,361
+- 368505 — wildly pink pickled red onions — 2,361
+- 267901 — white wine turkey brine  simple — 2,361
+- 105141 — basic all purpose brine for meats  chicken  and turkey — 2,360
+- 98828 — roasted salted sunflower seed — 2,360
+- 427623 — arctic char gravlax with apple pecan salad — 2,360
+- 247747 — dill   garlic refrigerator pickles by the bucket full — 2,360
+- 359092 — the best steak seasoning and prep you will ever try — 2,359
+- 120494 — classic brine for poultry  shellfish and pork — 2,359
+- 478425 — puerto rican seasoning — 2,359
+- 274736 — beer brine — 2,359
+- 133259 — mrs  shelby  mary  hancock s no cook sweet pickles — 2,359
+- 451457 — sazon dry spice mix — 2,359
+- 307071 — kariokor nyama ya kuchoma  barbecued meat rub  kenya — 2,358
+- 150538 — chasen s hobo steak — 2,358
+- 310164 — nairobi meat  rub — 2,358
+- 246331 — injectable brine for turkey chicken — 2,358
+- 241141 — sunshine dill pickles — 2,358
+- 228396 — feinkostgewrzsalz    german spice mix — 2,358
+- 74690 — e j  s barbecue dry rub — 2,358
+- 326693 — easy always tender pork ribs with bbq sauce no grilling — 2,357
+- 163931 — provencal seasoning salt — 2,357
+- 356131 — enola s secret seasoning — 2,328
+- 482940 — red pincho seasoning — 2,328
+- 467594 — bayou sam s counter seasoning — 2,327
+- 482928 — yellow pincho seasoning — 2,327
+- 513886 — herbamare substitute — 2,327
+- 282645 — sea salt seasoning — 2,325
+- 413717 — salt encrusted prime rib — 2,199
+- 397923 — 6 differents dry rubs — 2,085
+- 88357 — baked ham in champagne — 2,067
+- 365631 — thyme and honey glazed ham — 2,027
+- 209590 — preserved fresh lemons — 2,019
+- 167053 — smoked turkey or chicken legs — 1,973
+- 233463 — afterburner pickles — 1,914
+- 55922 — sonoran seasoning — 1,893
+- 190273 — salt roasted pears with caramel sauce — 1,837
+- 358439 — home cured duck prosciutto — 1,819
+- 527541 — gouda grilled cheese with tahini black bean hummus — 1,807
+- 326525 — good eats beef tenderloin in salt crust  alton brown 2004 — 1,778
+- 504632 — sazon   seasoned salt — 1,772
+- 336778 — homemade piri piri   hot  sauce  mia s way — 1,770
+- 71711 — new mexican chile spice mix — 1,755
+- 36027 — sunshine pickles — 1,753
+- 257504 — lawry s red pepper seasoned salt  with tabasco by todd wilbur — 1,749
+- 74217 — baked potatoes with roasted onions and sour cream — 1,744
+- 59714 — bourbon and praline ham — 1,729
+- 469161 — salsbury steak — 1,695
+- 479563 — chef richard blais pulled chicken sandwich — 1,669
+- 456477 — beef tenderloin roasted in an herb infused salt crust — 1,669
+- 270566 — traditional  antipasti platter — 1,646
+- 388242 — cuban style oven roasted pork — 1,636
+- 486667 — pork roast — 1,620
+- 113592 — mike s rub — 1,593
+- 29504 — grandma s spicy sweet pickles — 1,574
+- 340766 — ice cream in a bag — 1,573
+- 117542 — all purpose barbecue rub — 1,573
+- 124218 — salt crusted potatoes — 1,572
+- 251108 — addictive toasty pecans — 1,571
+- 62404 — brined pork roast — 1,571
+- 143701 — dragon salt — 1,551
+- 101897 — cocoa spice rub — 1,551
+- 262122 — perfect fingerling potatoes — 1,528
+- 180930 — grandma s dill pickles — 1,518
+- 392286 — powdered hot cocoa mix — 1,478
+- 460592 — cracker snack mix — 1,438
+- 164730 — bar b qued moose — 1,405
+- 184472 — vegetarian yakisoba sauce — 1,401
+- 344814 — perfect christmas turkey — 1,370
+- 256795 — harold s florentine salad dressing — 1,348
+- 248922 — holy cow dry rub for beef   hot — 1,348
+- 180396 — citrus soy syrup — 1,342
+- 52048 — claritha s fried chicken wings — 1,342
+- 166549 — ginger honey glaze — 1,340
+- 85332 — corned beef   corn your own — 1,333
+- 400101 — apple cider brined turkey with savory herb gravy — 1,332
+- 102684 — patti s sweet   sour pickles — 1,324
+- 193435 — tennessee moonshine — 1,324
+- 448205 — savory italian seasoning salt — 1,309
+- 145242 — mr  n s kimchee base — 1,295
+- 33505 — sweet and spicy pickles — 1,293
+- 50329 — aunt poly s sweet pickles — 1,285
+- 335536 — simple hot and spicy pickles — 1,278
+- 307849 — garbage disposal cleaner — 1,277
+- 15338 — pressed lamb — 1,270
+- 71327 — zaar chat buffalo roast — 1,253
+- 107916 — southern chicken   dumplings — 1,248
+- 317448 — famous dave s legendary pit barbecue ribs — 1,242
+- 99872 — dave s rib rub and pit barbecue ribs — 1,239
+- 153479 — smoked glazed chicken — 1,239
+- 380865 — chicken fried steak the keeper — 1,238
+- 144580 — paula deens fried chicken — 1,236
+- 110998 — grouper fromage ala paula deen — 1,225
+- 32198 — woolfes candied dills — 1,224
+- 9133 — lemon pickle — 1,222
+- 535269 — sweet tea baby back ribs — 1,222
+- 367788 — koolickles — 1,222
+- 115273 — sweet garlic pickles — 1,222
+- 366804 — fried morel mushrooms done right — 1,220
+- 140342 — hard rock cafe cheeseburger — 1,218
+- 166364 — country fried steak   gravy   paula deen — 1,213
+- 535852 — memes meal — 1,209
+- 213865 — crisp skin high roast butterflied chicken with potatoes — 1,205
+- 61927 — pan roasted chicken breast with sage vermouth sauce — 1,200
+- 258854 — corned beef and cabbage   the right way — 1,197
+- 411897 — corned beef  10 days — 1,196
+- 245552 — stuffed grilled pork chops from alton brown s good eats — 1,194
+- 107369 — brined roast pheasant   outdoor wisconsin  style — 1,193
+- 132315 — slow cooker herb roasted chicken — 1,192
+- 67666 — all purpose bbq rub — 1,192
+- 174209 — all purpose barbecue rub — 1,192
+- 117760 — toasted spice rub   michael chiarello — 1,191
+- 9753 — veloute  used for  lobster enchiladas w white wine sauce — 1,190
+- 53716 — no cook tomato salsa — 1,189
+- 61590 — greek herb dressing — 1,189
+- 120506 — vanilla  cardamom and apple brined pork  loin — 1,189
+- 434122 — brined whole chicken with lemon and thyme — 1,188
+- 240794 — dolly partons cocoa rub — 1,187
+- 218420 — jamaican jerk brine for chicken  pork — 1,187
+- 69068 — maple brined pork chops — 1,187
+- 346611 — paula deen s collard greens — 1,186
+- 113564 — baby red salt potatoes — 1,185
+- 287504 — best collard greens ever — 1,185
+- 6974 — pickled cauliflower — 1,184
+- 223359 — paula deen beer battered fish and chips — 1,183
+- 345741 — quick   easy chicken brine — 1,183
+- 353790 — pan roasted chicken breasts with onion and ale sauce — 1,181
+- 95012 — perfect roasted corn on the cob — 1,181
+- 220280 — 22  rub — 1,181
+- 66414 — all purpose mild brine for poultry and pork — 1,180
+- 39016 — crisp pickled silver skin onions — 1,180
+- 209434 — all purpose seasoning salt — 1,180
+- 291553 — homemade salsa and fried tortilla chips with seasoning   deen — 1,180
+- 79198 — roast pork cuba libre — 1,180
+- 125642 — flower and herb salt — 1,180
+- 15224 — apple cider vinegar marinade for chicken barbaja w — 1,179
+- 147097 — duck quarter confit — 1,179
+- 262623 — hipquest s baked potatoes — 1,179
+- 212033 — easy southwestern grilled chicken rub and marinade — 1,179
+- 316257 — cleaning and seasoning cast iron cookware — 1,178
+- 219718 — ruby red rita — 1,178
+- 477929 — two week sweet pickles — 1,174
+- 284786 — coffee   bbq  squealin  good wake me up java rub — 1,171
+- 461161 — basic bbq rub — 1,171
+- 461048 — homemade thai seasoning blend  thai spice mix — 1,169
+- 286100 — kansas city bbq rib brisket rub — 1,167
+- 330103 — spice mix for fried potatoes — 1,165
+- 187842 — brennan s cajun seasoning mix — 1,165
+- 340395 — make any steak taste like prime meat   really easy and cheap — 1,165
+- 97470 — focaccia with rosemary and olive oil topping — 1,165
+- 73103 — savory steak seasoning  for all types of meat — 1,165
+- 423680 — tunisian rub  tabil — 1,165
+- 326843 — spicy season salt — 1,164
+- 503970 — kickin  cajun seasoning mix — 1,164
+- 174405 — lavender rub — 1,163
+- 39541 — kitchen spice mix — 1,163
+- 263602 — beer butt chicken rub — 1,163
+- 39187 — canada rub — 1,163
+- 252287 — jerk seasoning — 1,163
+- 3252 — crab boil spices — 1,163
+- 20227 — seasoning mix — 1,163
+- 451511 — asian five spice rub — 1,163
+- 62779 — great canadian steak spice — 1,163
+- 415599 — montreal steak spice — 1,163
+- 65008 — mondo s hot   spicy venison jerky  can substitute beef — 1,144
+- 219417 — beef stock mop — 1,113
+- 4931 — pickling corned beef — 1,110
+- 281911 — spice mix for pork or chicken — 1,034
+- 245808 — refrigerator dill pickles — 1,032
+- 182508 — houlihan s herb roasted chicken — 1,019
+- 443163 — smoky farmers market soup  in a basket or a bowl — 1,018
+- 283852 — noni s special marinade — 1,005
+
+### protein
+
+Over 1,000% daily value. 61 recipes.
+
+- 93481 — steph s pork riblets — 6,552
+- 59776 — scott hibb s amazing whiskey grilled baby back ribs — 6,540
+- 260961 — finger licking  sticky  juicy ribs — 4,909
+- 392286 — powdered hot cocoa mix — 4,356
+- 101471 — grandmag s baked christmas ham — 4,213
+- 193435 — tennessee moonshine — 3,961
+- 338356 — alternate honey barbecue sauce with riblets  applebee s copycat — 3,605
+- 139292 — perfect turkey — 3,351
+- 250949 — honey barbecue riblets  applebee s — 3,268
+- 77876 — baked glazed ham — 3,156
+- 365630 — whole baked ham — 2,929
+- 195512 — pork sandwich — 2,841
+- 42848 — devonshire sandwich pittsburgh original — 2,638
+- 449670 — bikers spanish meatballs albondigas — 2,637
+- 242511 — pueblana tinga — 2,524
+- 202651 — lemon grass prawn  shrimp  skewers with mango mayonnaise — 2,439
+- 446886 — jamie s christmas jerk ham — 2,281
+- 513466 — cranberry bbq turkey or chicken — 2,246
+- 102731 — grandma g s baked thanksgiving turkey — 2,242
+- 46942 — sinfully delicious hot chocolate mix — 2,238
+- 99593 — apple sage roast turkey — 2,230
+- 267015 — maple apple roasted turkey — 2,225
+- 104571 — 2 hour turkey — 2,224
+- 252813 — croatian  stubica tenderloin — 2,154
+- 271595 — kittencal s blasted rapid roast 2 hour whole turkey — 2,097
+- 271957 — overnight high heat turkey — 2,095
+- 50716 — microwaved turkey   no  i m not kidding — 2,095
+- 531513 — mustard and brown sugar rubbed salmon — 2,090
+- 277538 — fast n easy ham glaze — 2,030
+- 442692 — simple but perfect roasted turkey with gravy — 1,871
+- 89393 — jambon persille — 1,740
+- 162003 — pork  nut   vegetable noodles — 1,701
+- 9792 — bbq spicy sirloin steaks — 1,577
+- 532076 — low   slow pork shoulder — 1,495
+- 9753 — veloute  used for  lobster enchiladas w white wine sauce — 1,470
+- 222266 — golden praline ham — 1,465
+- 88357 — baked ham in champagne — 1,428
+- 227841 — how to boil a lobster — 1,425
+- 211799 — lemon rosemary grilled pork tenderloin — 1,380
+- 334879 — apple cider brined turkey — 1,361
+- 490284 — 2 hour turkey  really — 1,355
+- 507154 — always perfect roast turkey — 1,355
+- 142192 — capital punishment chili — 1,315
+- 365631 — thyme and honey glazed ham — 1,274
+- 227470 — deep fried prime rib — 1,271
+- 115565 — pernil  puerto rican pork shoulder — 1,251
+- 148446 — seasoned goldfish crackers — 1,237
+- 59714 — bourbon and praline ham — 1,234
+- 270566 — traditional  antipasti platter — 1,232
+- 40981 — the one and only barbecued brisket — 1,229
+- 88233 — biker buffalo chili con carne — 1,206
+- 18330 — caledonian wedding cake — 1,103
+- 127227 — sticky chicken wings — 1,100
+- 279097 — mushroom soy sauce — 1,051
+- 319471 — garlic prawn  lemon and feta spaghetti — 1,047
+- 428818 — easy 3 ingredient pork loin roast — 1,043
+- 56872 — glazed finger wings — 1,030
+- 312875 — kittencal s rotisserie prime rib roast — 1,028
+- 468700 — holiday turkey — 1,023
+- 41655 — barbecued mechoui lamb — 1,022
+- 5107 — nova scotia donairs — 1,003
+
+### saturated_fat
+
+Over 1,000% daily value. 338 recipes.
+
+- 227470 — deep fried prime rib — 10,395
+- 392286 — powdered hot cocoa mix — 6,875
+- 32152 — potato crumble — 6,385
+- 313271 — ultimate coconut cake ii — 6,269
+- 93481 — steph s pork riblets — 4,969
+- 59776 — scott hibb s amazing whiskey grilled baby back ribs — 4,960
+- 18330 — caledonian wedding cake — 4,941
+- 394520 — this is the real hooters wing sauce for the hot flavor  trust me — 4,610
+- 45389 — coconut macaroons — 4,209
+- 31130 — patience coconut cake — 3,730
+- 260961 — finger licking  sticky  juicy ribs — 3,716
+- 3232 — my sin  dessert — 3,571
+- 46942 — sinfully delicious hot chocolate mix — 3,532
+- 48938 — luscious coconut cake — 3,015
+- 148446 — seasoned goldfish crackers — 2,878
+- 232740 — modeling chocolate — 2,741
+- 338356 — alternate honey barbecue sauce with riblets  applebee s copycat — 2,731
+- 84878 — crock pot duck confit — 2,638
+- 232495 — mexican ojarascas cookies — 2,534
+- 250949 — honey barbecue riblets  applebee s — 2,477
+- 162996 — cookie dough cheesecake   copycat olive garden — 2,387
+- 94299 — ultimate homemade vanilla ice cream — 2,334
+- 173373 — spiced butter  niter kebbeh — 2,333
+- 533590 — hocus pocus cottage cake — 2,319
+- 281107 — chocolate chip snowflake cake — 2,156
+- 75591 — my mercy  strawberry cake — 2,155
+- 193284 — chocolate meringue cake — 2,113
+- 449670 — bikers spanish meatballs albondigas — 2,082
+- 51581 — chili con carne casa rio recipe — 2,082
+- 141049 — macaroni cheddar beef bake — 2,080
+- 384680 — oreo cookie cheesecake from the mon ami restaurant — 2,073
+- 83777 — authentic mrs  fields chocolate chip cookies — 2,037
+- 535690 — brownie terrarium — 1,986
+- 448313 — marbled chocolate mud cake — 1,984
+- 77826 — melitta mocha fudge cake 1996  canadian   flourless   gluten fre — 1,983
+- 132151 — pistachio cheese cake — 1,954
+- 444316 — sam champion s coconut cake — 1,948
+- 40981 — the one and only barbecued brisket — 1,939
+- 27832 — triple chocolate cheesecake — 1,921
+- 198488 — pepperidge farms sausalito cookies  copycat — 1,881
+- 45030 — rock salt roast — 1,872
+- 535288 — royal purple black panther cake — 1,848
+- 414388 — b  b  king s german chocolate cake — 1,837
+- 102731 — grandma g s baked thanksgiving turkey — 1,808
+- 226240 — rainforest cafe s coconut curry sauce — 1,808
+- 9911 — carrot coconut barfi — 1,781
+- 123395 — heavenly snicker packed cheesecake — 1,778
+- 56060 — white chocolate ginger cheesecake — 1,776
+- 217135 — chocolate chip cheesecake — 1,774
+- 193935 — tres leches cake from cafe central  el paso — 1,774
+- 101471 — grandmag s baked christmas ham — 1,768
+- 365630 — whole baked ham — 1,760
+- 162911 — haupia cake — 1,735
+- 416607 — tgi fridays vanilla bean cheesecake — 1,719
+- 10366 — strawberry cream cheese pound cake — 1,714
+- 384457 — white chocolate heart shaped cheesecake — 1,688
+- 22709 — irish cream chocolate chip cheesecake — 1,680
+- 40625 — coconut fruitcake — 1,676
+- 58948 — kfc extra crispy  copycat — 1,674
+- 80821 — new york style cheesecake — 1,668
+- 288045 — basic  cream cheese  cheesecake — 1,667
+- 460592 — cracker snack mix — 1,660
+- 402130 — paula deens caramel apple nut pound cake — 1,656
+- 114845 — cheesecake with orange rum sauce — 1,647
+- 280114 — incredible chocolate chip cookies — 1,639
+- 500039 — coffee glazed doughnuts — 1,607
+- 40443 — buffalo truffle loaf — 1,595
+- 11304 — italian creme cake — 1,589
+- 83107 — fresh spinach   artichoke dip  aka sheep dip — 1,584
+- 312875 — kittencal s rotisserie prime rib roast — 1,583
+- 86476 — chocolate espresso cheesecake — 1,580
+- 44345 — sarah s choco peanut cheesecake — 1,573
+- 60789 — coconut pineapple cake with cream cheese frosting — 1,571
+- 64096 — mom s pistachio squares — 1,570
+- 222438 — olive garden alfredo sauce — 1,569
+- 94259 — chocolate tres leches cake — 1,566
+- 250791 — strawberry thin mint pie — 1,561
+- 124405 — mrs  fields chocolate chip cookies — 1,560
+- 143667 — white chocolate lemon cream cake — 1,559
+- 136879 — belly of pork with garlic  lemon and thyme — 1,558
+- 328895 — caramel cake with caramel cream cheese frosting — 1,557
+- 9705 — moong dal ka seera — 1,552
+- 147893 — triple chocolate cake — 1,544
+- 203896 — baked potato soup for a crowd — 1,542
+- 46781 — deluxe coconut cream pie — 1,542
+- 152923 — diabetic german chocolate cake icing — 1,534
+- 512986 — chocolate  orange  and cinnamon ice cream — 1,528
+- 351409 — s more christmas cream cake — 1,527
+- 2889 — white cake with coconut pecan frosting — 1,526
+- 43956 — new york style cheesecake — 1,521
+- 147035 — rave review coconut cake — 1,520
+- 102890 — coconut pecan cake — 1,517
+- 137371 — truffle torte — 1,513
+- 152403 — mrs powells cinnamon rolls  copycat — 1,511
+- 44924 — mile high fudgetopped brownies — 1,510
+- 122453 — amaretto cheesecake — 1,477
+- 221628 — devil s food bunny cake — 1,456
+- 53270 — old fashioned german cheesecake — 1,455
+- 52015 — pineapple banana delight — 1,453
+- 179362 — chocolate walnut torte with rich ganache — 1,444
+- 82848 — mmmmmmmmilky way cake — 1,441
+- 3918 — christmas balls — 1,439
+- 35597 — irish cream white chocolate cheesecake — 1,436
+- 188899 — buttered black walnut ice cream — 1,433
+- 146571 — mocha chocolate cheesecake — 1,432
+- 193166 — candy cane cheesecake — 1,427
+- 107529 — white chocolate coconut cheesecake — 1,426
+- 18143 — mango banana cake — 1,420
+- 344893 — perfect party cake — 1,416
+- 131435 — calamari for a king — 1,415
+- 66803 — lassi shake with ice cream — 1,413
+- 97525 — balsamic beef or pork marinade — 1,411
+- 85378 — david bock s cheesecake — 1,410
+- 14990 — jean pare s almond roca — 1,409
+- 56612 — sachertorte — 1,408
+- 23883 — ultimate cheesecake — 1,407
+- 197992 — banana split pie for a crowd    no raw eggs — 1,407
+- 47406 — lemon ginger cake w  lemon cream cheese frosting — 1,405
+- 49546 — pretzel salad dessert — 1,395
+- 264091 — carrots raisins coconut bread — 1,394
+- 69628 — chocolate wrapped banana cheesecake — 1,394
+- 16585 — sin bars — 1,394
+- 85031 — peanut chocolate cake — 1,390
+- 137656 — black walnut cake — 1,389
+- 55742 — peppermint chocolate cheesecake — 1,388
+- 84601 — sinful chocolate truffle cake — 1,386
+- 452100 — philly classic new york cheesecake — 1,375
+- 535290 — surprise rainbow pi cake — 1,372
+- 141425 — candy sale almond roca — 1,371
+- 22729 — dough for fried pies — 1,371
+- 4215 — helen s husband s delicious cheese spread — 1,365
+- 79711 — quick and easy cranberry pie — 1,350
+- 10825 — hurricane cake — 1,349
+- 20551 — garlic tomato butter — 1,349
+- 252102 — white chocolate cake with strawberry filling — 1,344
+- 60293 — southwest appetizer cheesecake — 1,339
+- 267015 — maple apple roasted turkey — 1,337
+- 72237 — mostaccioli  baked pasta with creamy sauce   italian sausag — 1,336
+- 21489 — yum yum bars — 1,334
+- 336918 — the best rolled sugar cookies — 1,333
+- 96185 — coffee toffee ice cream cake — 1,330
+- 5197 — anytime cheese ball — 1,329
+- 77876 — baked glazed ham — 1,320
+- 59570 — spanakopitakia   little spinach pies — 1,316
+- 39671 — rocky mountain brownies — 1,314
+- 243747 — easy sesame tempura green beans — 1,313
+- 78541 — best ever chocolate cake — 1,309
+- 69967 — anise pound cake — 1,308
+- 124136 — homemade soft  butter spread — 1,307
+- 110942 — miranda s milky way cake — 1,301
+- 229155 — cocada  coconut candy — 1,298
+- 51239 — triple caramel cake — 1,292
+- 323993 — clare s world s very best triple chocolate cake — 1,284
+- 50081 — niter kibbeh — 1,284
+- 35094 — blueberry macadamia cheesecake — 1,281
+- 95410 — homemade cinnamon ice cream — 1,275
+- 261642 — the ultimate peanut butter pie — 1,272
+- 507365 — citrus pound cake with lemon cream cheese frosting — 1,271
+- 188525 — chocolate swirled pound cake — 1,267
+- 16673 — ice cream kolaczki — 1,266
+- 102089 — slice of sin — 1,263
+- 170022 — mexican chocolate pound cake — 1,262
+- 16192 — lemon kiss cookies — 1,261
+- 270566 — traditional  antipasti platter — 1,260
+- 2762 — mississippi mud cake ii — 1,258
+- 366804 — fried morel mushrooms done right — 1,257
+- 409964 — old fashioned caramel cake — 1,256
+- 98901 — chocolate fantasy cake with chocolate ganache icing — 1,254
+- 44209 — decadent fudge cake — 1,253
+- 83023 — bienenstich — 1,253
+- 68868 — black bottom banana cream pie — 1,252
+- 139842 — easy marble cake — 1,249
+- 133107 — layered irish cream cake — 1,248
+- 65010 — new york  style marble cheesecake with chocolate crust — 1,248
+- 34952 — chocolate peanut butter marsh fudge — 1,247
+- 104195 — caramel heaven — 1,246
+- 102527 — cheddar chili cheesecake — 1,246
+- 293065 — moosewood pound cake — 1,244
+- 328433 — big oatmeal chocolate chip cookies — 1,244
+- 442692 — simple but perfect roasted turkey with gravy — 1,242
+- 89883 — something special birthday cake — 1,241
+- 173432 — colombian pound cake — 1,239
+- 101754 — crumbiest crumb cake — 1,236
+- 534953 — chocolate chip cookie slab pie — 1,234
+- 66526 — geman chocolate upside down cake — 1,233
+- 507190 — heaven in a bowl  peanut butter brownie trifle — 1,232
+- 348615 — chocolate fudge cheesecake — 1,231
+- 194501 — chocolate eggnog cheesecake squares — 1,230
+- 79053 — melt in your mouth beef brisket — 1,226
+- 349181 — the ultimate reese s peanut butter banana bread — 1,226
+- 507930 — dennys red velvet puppies with cream cheese icing — 1,225
+- 55682 — easter egg hunt carrot cake — 1,223
+- 129782 — dreamy creamy cheesecake — 1,223
+- 74373 — cheesecake  no bake — 1,219
+- 58781 — iced hot chocolate — 1,219
+- 62368 — the best  chocolate chip cheesecake ever — 1,218
+- 139292 — perfect turkey — 1,216
+- 50791 — roast wild duck with blackberry sauce — 1,213
+- 156874 — chocolate raspberry ruffle cake — 1,211
+- 180438 — wilderness place lodge cookies — 1,209
+- 78479 — white chocolate coated party mix — 1,207
+- 175660 — breton brittle — 1,205
+- 24512 — flourless chocolate hazelnut cake — 1,200
+- 73758 — peanut butter marshmallow bites — 1,199
+- 9753 — veloute  used for  lobster enchiladas w white wine sauce — 1,199
+- 117243 — frankfurter gruntz — 1,198
+- 263240 — vanilla horns — 1,196
+- 11928 — crisp topping — 1,196
+- 36304 — citrus carrot cake — 1,196
+- 166328 — any type  nut butter — 1,188
+- 387136 — algerian khobz el dar    semolina bread — 1,186
+- 32311 — basil garlic butter — 1,179
+- 159464 — bacon pimento cheese — 1,179
+- 5410 — glasgow shortbread — 1,178
+- 116734 — chili cheese log — 1,177
+- 62358 — butterscotch mellows — 1,176
+- 258624 — spicy cajun butter — 1,175
+- 258577 — hot chili pepper butter — 1,174
+- 258574 — basil herbal butter — 1,174
+- 242624 — hearst castle shortbread cookies — 1,170
+- 153118 — garlic lovers chicken scampi pasta — 1,169
+- 297863 — crusting cream cheese icing frosting — 1,169
+- 215285 — nutmeg butter — 1,168
+- 65190 — avalanche cake — 1,167
+- 225766 — garlic compound butter — 1,167
+- 85055 — nana s chocolate chip brandy pound cake — 1,167
+- 137704 — easy cinnamon maple butter — 1,166
+- 270381 — whipped honey butter — 1,166
+- 456828 — mantequilla de ajo casera  guatemalan homemade garlic butter — 1,166
+- 71031 — clarified butter or  ghee — 1,166
+- 118624 — my favorite herbed butter — 1,166
+- 183206 — italian buttercream — 1,166
+- 99696 — strawberry buttercream — 1,166
+- 503712 — carmela sultanas ultimate buttercream recipe — 1,166
+- 21915 — good buffalo wing sauce — 1,166
+- 44633 — cherry yum yum — 1,163
+- 115565 — pernil  puerto rican pork shoulder — 1,160
+- 54270 — fat man s misery — 1,160
+- 135160 — heavenly chocolate dessert — 1,159
+- 197558 — tulip fairy s family christmas cake — 1,158
+- 81681 — rich chocolate chip toffee bars — 1,158
+- 36415 — skor bar ice cream    ben   jerry style — 1,158
+- 68489 — cream cheese almond pound cake — 1,156
+- 51739 — cream cheese pound cake with strawberries and cream — 1,155
+- 16495 — white holiday punch — 1,153
+- 36897 — pumpkin hazelnut cheesecake — 1,151
+- 199019 — creamy pumpkin fudge — 1,149
+- 532076 — low   slow pork shoulder — 1,146
+- 382808 — apple cinnamon cheesecake with almond  praline topping — 1,145
+- 322805 — southern living s cream cheese pound cake — 1,143
+- 88238 — blueberry cream cheese pound cake — 1,143
+- 53266 — chocolate chile cake — 1,142
+- 87067 — old fashioned sour cream fudge cake — 1,141
+- 331442 — italian cream cake — 1,131
+- 232733 — apple and cinnamon crumble cake — 1,130
+- 31124 — romany creams — 1,127
+- 233559 — aunt irene s top secret coconut cake — 1,122
+- 58298 — gooey mandarin cake — 1,122
+- 95909 — ebinger s blackout cake — 1,121
+- 112324 — chocolate fluffer nutter cake — 1,121
+- 55507 — cheese javelina — 1,119
+- 90173 — strawberry kiss cheesecake — 1,118
+- 209881 — ibarra chocolate cake — 1,116
+- 36088 — vanilla bean cheesecake   ruby topping — 1,115
+- 73358 — mango cheesecake with oreo graham crust — 1,113
+- 33604 — creamy cheesecake — 1,113
+- 242262 — lime pie — 1,112
+- 97178 — cranberry white chocolate pound cake — 1,112
+- 105245 — marla gibb s carrot cake — 1,111
+- 65378 — carioca — 1,111
+- 25906 — chocolate sour cream coffee cake — 1,109
+- 62871 — hash browns breakfast casserole — 1,106
+- 116848 — southern coconut cream pie — 1,105
+- 76545 — peachy pound cake — 1,104
+- 123549 — boston cream cheesecake — 1,097
+- 197685 — peanut butter proposal pie — 1,096
+- 217181 — sweet creamy butter — 1,096
+- 114797 — mascarpone cheese   make your own   substitute — 1,096
+- 199638 — homemade butter for the kitchen aid — 1,096
+- 95562 — janet s chili dip — 1,095
+- 361482 — peanut butter easter eggs  easy and no cream cheese — 1,095
+- 37003 — veronica s shrimp alfredo sauce w  fettuccini — 1,090
+- 182165 — state fair winning coconut cake — 1,088
+- 131115 — mango icebox cake — 1,088
+- 19429 — mixed nut bars — 1,087
+- 345716 — currant   lemon cake — 1,085
+- 25812 — italian sausage noodle bake — 1,085
+- 48363 — easy  easy friendship cake — 1,084
+- 335155 — festive cheese ring — 1,076
+- 272190 — homemade hand soap — 1,070
+- 48062 — farmhouse apple cherry pie — 1,069
+- 56302 — spiced cheesecake — 1,069
+- 95508 — magic  bars — 1,066
+- 475386 — peanut butter m m brownies — 1,065
+- 28876 — lemon lovers cheese cake — 1,063
+- 294244 — marinated beef  oamc — 1,063
+- 89603 — peanut butter cake — 1,062
+- 68147 — no fail sour cream pound cake — 1,061
+- 460277 — irish cream cheesecake ultimate — 1,057
+- 22444 — poor man s pierogies — 1,057
+- 96019 — cherry streusel cake — 1,054
+- 351858 — pear spice bundt cake with walnut praline topping — 1,052
+- 3146 — snickers pie with fudge sauce — 1,051
+- 352124 — brownie chocolate chip cheesecake — 1,051
+- 262769 — pumpkin bourbon cheesecake — 1,049
+- 376838 — cheese ring with strawberry preserves — 1,048
+- 221661 — banana oatmeal snack cake — 1,047
+- 81394 — mean chef s triple lemon layer cake — 1,044
+- 159040 — paula deen s jamie s coconut cake — 1,043
+- 40629 — buche de noel — 1,042
+- 85381 — awesome creamy coconut dip — 1,042
+- 54418 — macadamia and wattleseed shortbread — 1,040
+- 409 — m m and chocolate chews — 1,040
+- 99945 — chocolate dream bars — 1,039
+- 119170 — date cake — 1,035
+- 113711 — semolina cake  eurasian recipe — 1,030
+- 94791 — charleston coconut pie — 1,027
+- 54117 — hazelnut slice  bars — 1,023
+- 54273 — drumstick torte — 1,023
+- 579 — garlic meatballs in lemon sauce — 1,022
+- 391049 — outrageous reeses pieces cookies — 1,019
+- 76973 — classic blueberry crumbcake — 1,017
+- 82238 — moist banana cake — 1,015
+- 73941 — pumpkin out of this world dessert — 1,015
+- 340106 — publix buttercream frosting copycat clone — 1,013
+- 52564 — the great aussie meat pie — 1,012
+- 396638 — garlic  parmesan buffalo wings — 1,012
+- 130605 — moroccan honey   mint syrup cake — 1,011
+- 17638 — lemon meringue cake — 1,009
+- 127695 — walnut raisin cake — 1,007
+- 38038 — heavenly peanut butter pie — 1,006
+- 39076 — dirt — 1,005
+- 105322 — best bean dip ever — 1,005
+- 65216 — marshmallow  peanut  chocolate squares — 1,003
+- 168047 — big soft and chewy chocolate chip cookies — 1,003
+- 178467 — raisin nut cake with brown sugar glaze — 1,002
+- 86768 — perfect  chocolate frosting — 1,001
+- 53996 — five star white chocolate fruit tart — 1,001
+
+### carbs
+
+Over 1,000% daily value. 12 recipes.
+
+- 193435 — tennessee moonshine — 36,098
+- 319406 — moonshine  easy — 3,007
+- 82848 — mmmmmmmmilky way cake — 2,565
+- 75591 — my mercy  strawberry cake — 2,315
+- 48363 — easy  easy friendship cake — 2,275
+- 18330 — caledonian wedding cake — 2,233
+- 533590 — hocus pocus cottage cake — 1,554
+- 386564 — homesteader s fireweed honey — 1,511
+- 392286 — powdered hot cocoa mix — 1,453
+- 535853 — granny jones  secret salty sweet biscuit recipe — 1,440
+- 148446 — seasoned goldfish crackers — 1,188
+- 17490 — 14 day unsealed pickles — 1,098
+
+### n_steps
+
+Over 100 steps. 4 recipes.
+
+- 158120 — easy yeast bread with variations — 145
+- 192468 — chocolate raspberry mousse truffle cake   raspberry cassis sauce — 113
+- 156874 — chocolate raspberry ruffle cake — 110
+- 65007 — 5 cheese crab lasagna with roasted garlic and vegetables — 108
+
+### n_ingredients
+
+None over 50. Max is 43 (`a to z bread`).
+
+### recipe_wc
+
+None over 5,000 words. Max is 2316 (`chocolate raspberry ruffle cake`).
+
+### review_wc
+
+None over 2,000 words. Max is 1182.
