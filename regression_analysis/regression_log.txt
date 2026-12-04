@@ -1,0 +1,5 @@
+Features (12): minutes, calories, total_fat, sugar, sodium, protein, saturated_fat, carbs, n_steps, n_ingredients, recipe_wc, review_wc
+
+                    model  train_mse  val_mse  test_mse  test_mae
+              global_mean   0.409408  0.83262  0.851651  0.631257
+linear_regression_numeric   0.406914  0.83106  0.846114  0.625843

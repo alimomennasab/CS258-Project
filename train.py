@@ -75,8 +75,13 @@ def row_dot(extra, idx, w):
 
 
 class Model:
-    def __init__(self, lr=0.005, reg=0.02, seed=0):
-        self.lr, self.reg, self.rng = lr, reg, np.random.default_rng(seed)
+    def __init__(self, lr=0.005, reg=0.02, lr_w=0.001, reg_w=None, lr_decay=0.95, seed=0):
+        self.lr = lr
+        self.reg = reg
+        self.lr_w = lr_w
+        self.reg_w = reg if reg_w is None else reg_w
+        self.lr_decay = lr_decay
+        self.rng = np.random.default_rng(seed)
 
     def implicit(self, u):
         a, b = self.hist.indptr[u], self.hist.indptr[u + 1]
@@ -118,12 +123,17 @@ class Model:
         self.nu = np.zeros_like(n)
         np.divide(1.0, np.sqrt(n), out=self.nu, where=n > 0)
 
+
         order = np.arange(len(u))
         best, best_mse, best_ep, wait, logs = self.snapshot(), np.inf, 0, 0, []
         for epoch in range(1, n_epochs + 1):
             t0 = time.time()
             self.rng.shuffle(order)
-            sse, lr, reg = 0.0, self.lr, self.reg
+            sse = 0.0
+            decay = self.lr_decay ** (epoch - 1)
+            lr = self.lr * decay
+            lr_w = self.lr_w * decay
+            reg, reg_w = self.reg, self.reg_w
             for idx in tqdm(order, desc=f"epoch {epoch}", leave=False):
                 uu, ii, rr, tt = int(u[idx]), int(i[idx]), r[idx], float(t[idx])
                 impl, js = self.implicit(uu)
@@ -141,7 +151,7 @@ class Model:
                     self.y[js] += lr * (err * self.nu[uu] * qi - reg * self.y[js])
                 self.alpha[uu] += lr * (err * tt - reg * self.alpha[uu])
                 if a != b:
-                    self.w[cols] += lr * (err * vals - reg * self.w[cols])
+                    self.w[cols] += lr_w * (err * vals - reg_w * self.w[cols])
             train_mse = sse / len(order)
             val_mse = mse(self.predict(*val[:2], val[3], val[4]), val[2])
             logs.append({"epoch": epoch, "train_mse": train_mse, "val_mse": val_mse})
@@ -166,6 +176,9 @@ def main():
     p.add_argument("--patience", type=int, default=3)
     p.add_argument("--lr", type=float, default=0.005)
     p.add_argument("--reg", type=float, default=0.02)
+    p.add_argument("--lr-w", type=float, default=0.001)
+    p.add_argument("--reg-w", type=float, default=None)
+    p.add_argument("--lr-decay", type=float, default=0.95)
     p.add_argument("--seed", type=int, default=0)
     args = p.parse_args()
 
@@ -187,7 +200,7 @@ def main():
     )
     extra = {s: extra_features(args.feat_dir, s, len(y[s])) for s in SPLITS}
 
-    model = Model(args.lr, args.reg, args.seed)
+    model = Model(args.lr, args.reg, args.lr_w, args.reg_w, args.lr_decay, args.seed)
     logs, _, best_ep = model.fit(
         u["train"], i["train"], y["train"], hist, t["train"], extra["train"],
         val=(u["validation"], i["validation"], y["validation"], t["validation"], extra["validation"]),
@@ -203,6 +216,7 @@ def main():
     (args.feat_dir / "train_log.json").write_text(json.dumps({
         "model": args.model, "best_val_mse": mse(val_hat, y["validation"]), "best_epoch": best_ep,
         "test_mse": mse(test_hat, y["test"]), "n_factors": args.n_factors, "lr": args.lr, "reg": args.reg,
+        "lr_w": args.lr_w, "reg_w": model.reg_w, "lr_decay": args.lr_decay,
         "patience": args.patience, "n_extra": int(model.w.size), "epochs": logs,
     }, indent=2))
     print("wrote", args.feat_dir / "train_log.json")

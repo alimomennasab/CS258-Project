@@ -1,0 +1,56 @@
+======== Ridge Regression Baseline ========
+
+[global_mean] mu=4.6878 | val MSE=0.8326 | test MSE=0.8517
+
+-------- preset: baseline --------
+shapes: train=(681944, 203341), val=(6667, 203341), test=(11768, 203341)
+  alpha=0.1     train MSE=0.2145  val MSE=0.7470  (0.8s)
+  alpha=1       train MSE=0.2318  val MSE=0.7266  (0.6s)
+  alpha=5       train MSE=0.2756  val MSE=0.7236  (0.3s)
+  alpha=10      train MSE=0.2975  val MSE=0.7334  (0.3s)
+  alpha=25      train MSE=0.3236  val MSE=0.7543  (0.2s)
+  alpha=50      train MSE=0.3401  val MSE=0.7722  (0.2s)
+  alpha=100     train MSE=0.3543  val MSE=0.7885  (0.1s)
+  >> BEST baseline: alpha=5.0 | val MSE=0.7236 | test MSE=0.7534 | test MAE=0.5984
+
+-------- preset: numerical --------
+shapes: train=(681944, 203353), val=(6667, 203353), test=(11768, 203353)
+  alpha=0.1     train MSE=0.2247  val MSE=0.7430  (4.9s)
+  alpha=1       train MSE=0.2429  val MSE=0.7264  (3.8s)
+  alpha=5       train MSE=0.2828  val MSE=0.7201  (2.3s)
+  alpha=10      train MSE=0.2999  val MSE=0.7301  (2.1s)
+  alpha=25      train MSE=0.3255  val MSE=0.7527  (1.4s)
+  alpha=50      train MSE=0.3408  val MSE=0.7718  (1.2s)
+  alpha=100     train MSE=0.3539  val MSE=0.7880  (0.9s)
+  >> BEST numerical: alpha=5.0 | val MSE=0.7201 | test MSE=0.7484 | test MAE=0.5927
+
+-------- preset: categorical --------
+shapes: train=(681944, 203879), val=(6667, 203879), test=(11768, 203879)
+  alpha=0.1     train MSE=0.2500  val MSE=0.7252  (15.5s)
+  alpha=1       train MSE=0.2549  val MSE=0.7163  (16.9s)
+  alpha=5       train MSE=0.2793  val MSE=0.7150  (16.0s)
+  alpha=10      train MSE=0.2981  val MSE=0.7249  (13.4s)
+  alpha=25      train MSE=0.3221  val MSE=0.7462  (9.3s)
+  alpha=50      train MSE=0.3377  val MSE=0.7645  (7.4s)
+  alpha=100     train MSE=0.3510  val MSE=0.7805  (5.3s)
+  >> BEST categorical: alpha=5.0 | val MSE=0.7150 | test MSE=0.7428 | test MAE=0.5870
+
+-------- preset: tfidf --------
+shapes: train=(681944, 211791), val=(6667, 211791), test=(11768, 211791)
+  alpha=0.1     train MSE=0.2483  val MSE=0.7148  (21.2s)
+  alpha=1       train MSE=0.2531  val MSE=0.7061  (21.5s)
+  alpha=5       train MSE=0.2763  val MSE=0.7052  (20.9s)
+  alpha=10      train MSE=0.2954  val MSE=0.7156  (20.2s)
+  alpha=25      train MSE=0.3191  val MSE=0.7368  (12.9s)
+  alpha=50      train MSE=0.3345  val MSE=0.7552  (10.0s)
+  alpha=100     train MSE=0.3481  val MSE=0.7719  (7.2s)
+  >> BEST tfidf: alpha=5.0 | val MSE=0.7052 | test MSE=0.7384 | test MAE=0.5845
+
+======== Summary Table ========
+| Model | Features | Best Alpha | Train MSE | Val MSE | Test MSE | Test RMSE | Test MAE |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `global_mean` | 0 | - | 0.4094 | 0.8326 | 0.8517 | 0.9228 | 0.6313 |
+| `ridge_baseline` | 203,341 | 5 | 0.2756 | 0.7236 | 0.7534 | 0.8680 | 0.5984 |
+| `ridge_numerical` | 203,353 | 5 | 0.2828 | 0.7201 | 0.7484 | 0.8651 | 0.5927 |
+| `ridge_categorical` | 203,879 | 5 | 0.2793 | 0.7150 | 0.7428 | 0.8619 | 0.5870 |
+| `ridge_tfidf` | 211,791 | 5 | 0.2763 | 0.7052 | 0.7384 | 0.8593 | 0.5845 |
